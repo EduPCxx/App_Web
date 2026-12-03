@@ -18,9 +18,9 @@ npm start
 npm run dev
 ```
 
-- API: `http://localhost:3000`
-- Swagger: `http://localhost:3000/api-docs`
-- OpenAPI JSON: `http://localhost:3000/api-docs.json`
+- API de catálogo: `http://localhost:3002`
+- Swagger: `http://localhost:3002/api-docs`
+- OpenAPI JSON: `http://localhost:3002/api-docs.json`
 
 ## Migración desde el modelo anterior
 

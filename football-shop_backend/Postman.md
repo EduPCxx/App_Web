@@ -1,6 +1,6 @@
 # Postman — Football Shop API
 
-**Base URL:** `http://localhost:3000`
+**Base URL:** `http://localhost:3002`
 
 ## Flujo de catálogo
 

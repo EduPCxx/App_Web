@@ -4,6 +4,7 @@ import { FiArrowLeft, FiShoppingBag } from 'react-icons/fi';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import ShopHeader from '@/components/shop/ShopHeader';
+import ProductAiChat from '@/components/shop/ProductAiChat';
 import { shopService } from '@/services/shopService';
 import { formatPrice, getProductPrice, getProductStock } from '@/utils/format';
 
@@ -130,6 +131,9 @@ export default function ShopDetailPage() {
                   Añadir al carrito
                 </Button>
               </div>
+              {product?._id && (
+                <ProductAiChat productId={product._id} productName={product.name} />
+              )}
             </div>
           </section>
         )}

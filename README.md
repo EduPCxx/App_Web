@@ -9,7 +9,9 @@ Este repositorio contiene la solución fullstack para la gestión de un catálog
 ```text
 football-shop/
 ├── football-shop_backend/  # API REST (Node.js, Express, MongoDB)
-└── football-shop_frontend/ # Admin Dashboard (React, Vite, Tailwind CSS, shadcn/ui)
+├── football-shop_frontend/ # Admin Dashboard (React, Vite, Tailwind CSS, shadcn/ui)
+├── football-shop-ai/       # Servicio conversacional independiente con Groq
+└── football-shop-gateway/  # Punto de entrada único para el frontend
 ```
 
 ---
@@ -64,7 +66,7 @@ cd <NOMBRE_DEL_PROYECTO>
    *Variables del `.env`:*
    | Variable | Descripción | Valor por defecto |
    |---|---|---|
-   | `PORT` | Puerto del servidor backend | `3000` |
+   | `PORT` | Puerto del servidor de catálogo | `3002` |
    | `MONGODB_URI` | URI de conexión a MongoDB | `mongodb://127.0.0.1:27017/football_products` |
    | `CORS_ORIGIN` | Orígenes permitidos (separados por comas) o `*` | `*` |
    | `NODE_ENV` | `development` o `production` | `development` |
@@ -85,9 +87,9 @@ cd <NOMBRE_DEL_PROYECTO>
    npm start     # Modo producción
    ```
 
-   * **API Base:** `http://localhost:3000/api/products`
-   * **Swagger UI:** `http://localhost:3000/api-docs`
-   * **Health Check:** `http://localhost:3000/health`
+   * **API Base interna:** `http://localhost:3002/api/products`
+   * **Swagger UI:** `http://localhost:3002/api-docs`
+   * **Health Check:** `http://localhost:3002/health`
 
    Roles y Usuarios están disponibles en las tablas habituales. Las imágenes del formulario de producto se gestionan pegando sus URLs públicas.
 
@@ -113,6 +115,54 @@ cd <NOMBRE_DEL_PROYECTO>
    # o
    npm run build  # Compilar para producción (salida en dist/)
    ```
+
+---
+
+### 🟡 Servicio de IA (Groq)
+
+El chat de la ficha de producto utiliza un proceso independiente.
+
+1. Configura el servicio:
+   ```bash
+   cd ../football-shop-ai
+   cp .env.example .env
+   npm install
+   ```
+2. Añade una clave privada a `.env` y configura `GROQ_MODEL` con un modelo vigente obtenido desde la documentación/API de Groq.
+3. Inicia el servicio:
+   ```bash
+   npm run dev
+   ```
+
+El servicio escucha en `http://localhost:3001`, con Swagger en `http://localhost:3001/api-docs`. Su `CATALOG_API_URL` debe apuntar al catálogo en `http://localhost:3002/api`.
+
+### 🚪 API Gateway
+
+El frontend envía todo el tráfico al gateway. Este enruta `/api/ai/*` al servicio IA y el resto de `/api/*` al catálogo, incluyendo las respuestas SSE sin almacenarlas.
+
+1. Crea la configuración local e instala dependencias:
+   ```bash
+   cd ../football-shop-gateway
+   cp .env.example .env
+   npm install
+   ```
+2. Inicia el gateway:
+   ```bash
+   npm run dev
+   ```
+
+El gateway ocupa `http://localhost:3000`; `GET /health` informa del estado de ambos upstreams. No añade un rate limit propio: el servicio IA ya limita sus peticiones.
+
+### Arrancar los cuatro procesos
+
+Desde cuatro terminales:
+
+```bash
+cd football-shop_backend && npm run dev   # Catálogo: 3002
+cd football-shop-ai && npm run dev        # IA: 3001
+cd football-shop-gateway && npm run dev   # Gateway: 3000
+cd football-shop_frontend && npm run dev  # Frontend: 4200
+```
 
 ---
 
