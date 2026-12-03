@@ -78,63 +78,65 @@ export default function ShopDetailPage() {
         {error && <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-5 text-red-200">{error}</div>}
 
         {!loading && product && (
-          <section className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,.85fr)]">
-            <div className="grid aspect-square place-items-center overflow-hidden rounded-3xl border border-white/10 bg-[#151516]">
-              {primaryImage ? (
-                <img src={primaryImage} alt={product.name} className="h-full w-full object-cover" />
-              ) : (
-                <FiShoppingBag size={72} className="text-white/15" />
-              )}
-            </div>
-
-            <div className="lg:py-5">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[hsl(var(--gold))]">
-                {product.brand_id?.name || product.category_id?.name}
-              </p>
-              <h1 className="mt-3 text-4xl font-bold tracking-tight">{product.name}</h1>
-              {product.description && <p className="mt-5 leading-7 text-white/65">{product.description}</p>}
-
-              {variants.length > 1 && (
-                <div className="mt-7">
-                  <label htmlFor="product-variant" className="mb-2 block text-sm font-semibold">
-                    Variante
-                  </label>
-                  <Select
-                    id="product-variant"
-                    value={selectedVariant?._id || ''}
-                    onChange={(event) => {
-                      const variant = variants.find((item) => item._id === event.target.value);
-                      setSelectedVariant(variant || null);
-                    }}
-                    className="h-12 border-white/10 bg-[#151516] text-white"
-                  >
-                    <option value="" disabled>Selecciona una variante</option>
-                    {variants.map((variant) => (
-                      <option key={variant._id} value={variant._id}>
-                        {variant.name}
-                      </option>
-                    ))}
-                  </Select>
-                </div>
-              )}
-
-              <div className="mt-8 border-t border-white/10 pt-6">
-                <p className="text-3xl font-bold">{price === null ? '—' : formatPrice(price)}</p>
-                <p className={`mt-2 text-sm ${stock === null ? 'text-white/55' : stock > 0 ? 'text-emerald-300' : 'text-red-300'}`}>
-                  {stock === null
-                    ? 'Selecciona una variante'
-                    : stock > 0
-                      ? `${stock} unidades disponibles`
-                      : 'Agotado'}
-                </p>
-                <Button size="lg" className="mt-6 w-full" disabled={stock === null || stock <= 0}>
-                  Añadir al carrito
-                </Button>
+          <section>
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,.85fr)]">
+              <div className="grid aspect-square place-items-center overflow-hidden rounded-3xl border border-white/10 bg-[#151516]">
+                {primaryImage ? (
+                  <img src={primaryImage} alt={product.name} className="h-full w-full object-cover" />
+                ) : (
+                  <FiShoppingBag size={72} className="text-white/15" />
+                )}
               </div>
-              {product?._id && (
-                <ProductAiChat productId={product._id} productName={product.name} />
-              )}
+
+              <div className="lg:py-5">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[hsl(var(--gold))]">
+                  {product.brand_id?.name || product.category_id?.name}
+                </p>
+                <h1 className="mt-3 text-4xl font-bold tracking-tight">{product.name}</h1>
+                {product.description && <p className="mt-5 leading-7 text-white/65">{product.description}</p>}
+
+                {variants.length > 1 && (
+                  <div className="mt-7">
+                    <label htmlFor="product-variant" className="mb-2 block text-sm font-semibold">
+                      Variante
+                    </label>
+                    <Select
+                      id="product-variant"
+                      value={selectedVariant?._id || ''}
+                      onChange={(event) => {
+                        const variant = variants.find((item) => item._id === event.target.value);
+                        setSelectedVariant(variant || null);
+                      }}
+                      className="h-12 border-white/10 bg-[#151516] text-white"
+                    >
+                      <option value="" disabled>Selecciona una variante</option>
+                      {variants.map((variant) => (
+                        <option key={variant._id} value={variant._id}>
+                          {variant.name}
+                        </option>
+                      ))}
+                    </Select>
+                  </div>
+                )}
+
+                <div className="mt-8 border-t border-white/10 pt-6">
+                  <p className="text-3xl font-bold">{price === null ? '—' : formatPrice(price)}</p>
+                  <p className={`mt-2 text-sm ${stock === null ? 'text-white/55' : stock > 0 ? 'text-emerald-300' : 'text-red-300'}`}>
+                    {stock === null
+                      ? 'Selecciona una variante'
+                      : stock > 0
+                        ? `${stock} unidades disponibles`
+                        : 'Agotado'}
+                  </p>
+                  <Button size="lg" className="mt-6 w-full" disabled={stock === null || stock <= 0}>
+                    Añadir al carrito
+                  </Button>
+                </div>
+              </div>
             </div>
+            {product?._id && (
+              <ProductAiChat productId={product._id} productName={product.name} />
+            )}
           </section>
         )}
       </div>
